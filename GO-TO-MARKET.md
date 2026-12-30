@@ -1,7 +1,7 @@
 # Go-to-market — No-Expire QR
 
 Product (built): static QR generator + expiry checker, 100% in-browser
-(vendored qrcode-generator + jsQR, MIT), no signup/upload/tracking.
+(vendored qrcode-generator MIT + jsQR Apache-2.0 \u2014 see LICENSES.md), no signup/upload/tracking.
 Wedge, measured: "qr code generator free no expiration" is the #3 US/GB
 autocomplete completion; 15 of 22 dynamic-code generators switch codes off
 after trials (QRCalendar study, Oct 2026); printed-code victims are loud
