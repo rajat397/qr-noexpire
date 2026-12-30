@@ -39,9 +39,10 @@ after trials (QRCalendar study, Oct 2026); printed-code victims are loud
    direct is iLovePDF's mature-state mix — expect search-first, direct later).
 
 ## Metrics (privacy-consistent)
-Server access-log aggregates only: codes generated/day, downloads/day,
-checker runs/day, return-visit ratio estimate. No per-user tracking,
-no fingerprinting — the privacy promise is the marketing claim; keep it true.
+Static-host access logs only: page loads by path (which intent pages draw
+visits). Codes generated/downloaded happen client-side and are NOT
+observable without breaking the privacy promise — do not add beacons to
+count them. Return-visit ratio estimable only crudely from log aggregates.
 
 ## Risks / honest constraints
 - SEO authority starts at zero: expect months, not days, for head terms.
@@ -53,3 +54,10 @@ no fingerprinting — the privacy promise is the marketing claim; keep it true.
   for unknown domains instead of overclaiming.
 - Community outreach must obey platform/subreddit rules; no engagement
   automation, ever (Tier-0 policy).
+
+## Sources
+- QRCalendar study (25 generators; 15/22 switch off): https://www.qrcalendar.com/free-qr-code-generator-study.html (checked Oct 19-22, 2026 per study)
+- Trustpilot QR Code Generator (Bitly) 1.3 stars/9,367 reviews: https://ca.trustpilot.com/review/www.qr-code-generator.com
+- Autocomplete intent ("free no expiration" #3 US/GB): google suggest API probes 2026-12-29 (client=firefox, gl=US/GB/IN)
+- iLovePDF channel mix (organic 66.85%, direct 26.84%): Similarweb ilovepdf.com Nov 2026 estimate via websearch
+- Static-code incumbents (12 truly-static of 23 tested): https://www.reallyo.com/blog/free-qr-code-generator-no-expiration (Dec 7, 2026)

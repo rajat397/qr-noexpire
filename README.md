@@ -12,8 +12,7 @@ Static site, no build step:
 python3 -m http.server 8931 --directory .   # then open http://localhost:8931/
 ```
 
-Or just open `index.html` from disk. Vendored libraries (MIT):
-`vendor/qrcode-generator.js` (generator), `vendor/jsQR.js` (decoder).
+Or just open `index.html` from disk. Vendored libraries: `vendor/qrcode-generator.js` (Kazuhiko Arase, MIT — header in file), `vendor/jsQR.js` (Apache-2.0 per npm metadata; see LICENSES.md).
 
 ## Deploy
 
