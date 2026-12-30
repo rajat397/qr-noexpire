@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No-Expire QR — static QR codes that can never expire</title>
+<meta name="description" content="Free static QR code generator. No sign-up, no expiration, no upload — your data is encoded directly in the code and never leaves your device.">
+<style>
+  :root{--bg:#0f1115;--card:#171b22;--ink:#e8ecf3;--muted:#9aa7ba;--line:#2a3140;--accent:#6ee7a8;--accent-ink:#06281a;--warn:#ffb454;--err:#ff7a7a}
+  @media (prefers-color-scheme: light){:root{--bg:#f4f6fa;--card:#fff;--ink:#16202e;--muted:#63738a;--line:#dde4ee;--accent:#0d9668;--accent-ink:#fff;--warn:#b35c00;--err:#c22}}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header,main,footer{max-width:920px;margin:0 auto;padding:20px}
+  header{display:flex;align-items:center;gap:14px;padding-top:28px}
+  .logo{width:44px;height:44px;flex:none}
+  h1{font-size:26px;margin:0}
+  .tag{color:var(--muted);margin:2px 0 0}
+  h2{font-size:19px;margin:34px 0 10px}
+  p{color:var(--muted)}
+  p strong{color:var(--ink)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-top:18px}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:22px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit}
+  .tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
+  label{display:block;font-size:13px;color:var(--muted);margin:12px 0 5px}
+  input[type=text],input[type=password],textarea,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+  textarea{min-height:74px;resize:vertical}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:130px}
+  input[type=color]{width:56px;height:42px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px}
+  .preview-wrap{display:flex;flex-direction:column;align-items:center;gap:12px}
+  canvas#preview{width:min(280px,80vw);height:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  button.act{background:var(--accent);color:var(--accent-ink);border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+  button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px 16px;font:inherit;cursor:pointer}
+  button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .verdict{border-radius:12px;padding:12px 14px;margin-top:12px;display:none}
+  .verdict.ok{display:block;background:color-mix(in srgb,var(--accent) 14%,transparent);border:1px solid var(--accent)}
+  .verdict.warn{display:block;background:color-mix(in srgb,var(--warn) 14%,transparent);border:1px solid var(--warn)}
+  .verdict code{word-break:break-all}
+  .drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted)}
+  .drop.over{border-color:var(--accent);color:var(--ink)}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:720px){.vs{grid-template-columns:1fr}}
+  .vs .col{border:1px solid var(--line);border-radius:12px;padding:14px}
+  .vs h3{margin:0 0 6px;font-size:15px}
+  .bad{color:var(--err)}.good{color:var(--accent)}
+  ul.recent{list-style:none;margin:8px 0 0;padding:0}
+  ul.recent li{display:flex;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:8px 0}
+  ul.recent .p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70%}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;font-weight:600}
+  .toast.show{opacity:1}
+  footer{color:var(--muted);font-size:14px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/><rect x="8" y="8" width="6" height="6" fill="var(--accent)"/><rect x="28" y="2" width="18" height="18" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/><rect x="34" y="8" width="6" height="6" fill="var(--accent)"/><rect x="2" y="28" width="18" height="18" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/><rect x="8" y="34" width="6" height="6" fill="var(--accent)"/><path d="M28 28h8v8h-8zM40 28h6v6h-6zM28 40h6v6h-6zM38 38h8v8h-8z" fill="var(--accent)"/></svg>
+  <div>
+    <h1>No-Expire QR</h1>
+    <p class="tag">Static QR codes that can never expire — your link lives <strong>inside</strong> the code.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="gen-h">
+    <h2 id="gen-h" class="hidden">Create</h2>
+    <div class="grid">
+      <div>
+        <div class="tabs" role="tablist" aria-label="QR content type">
+          <button class="tab" role="tab" aria-selected="true" data-type="link" id="tab-link">Link</button>
+          <button class="tab" role="tab" aria-selected="false" data-type="text" id="tab-text">Text</button>
+          <button class="tab" role="tab" aria-selected="false" data-type="wifi" id="tab-wifi">Wi-Fi</button>
+        </div>
+
+        <div id="pane-link">
+          <label for="url">Website or link</label>
+          <input type="text" id="url" inputmode="url" placeholder="https://your-link.com" autocomplete="url">
+        </div>
+        <div id="pane-text" class="hidden">
+          <label for="text">Text</label>
+          <textarea id="text" placeholder="Any text — a message, a code, a note…"></textarea>
+        </div>
+        <div id="pane-wifi" class="hidden">
+          <label for="ssid">Network name (SSID)</label>
+          <input type="text" id="ssid" autocomplete="off">
+          <div class="row">
+            <div>
+              <label for="wpass">Password</label>
+              <input type="password" id="wpass" autocomplete="off">
+            </div>
+            <div>
+              <label for="wtype">Security</label>
+              <select id="wtype"><option>WPA</option><option>WEP</option><option value="nopass">None</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="fg">Code color</label>
+            <input type="color" id="fg" value="#111111">
+          </div>
+          <div>
+            <label for="bg">Background</label>
+            <input type="color" id="bg" value="#ffffff">
+          </div>
+          <div>
+            <label for="size">Print size</label>
+            <select id="size"><option value="512">512 px</option><option value="1024" selected>1024 px</option><option value="2048">2048 px</option></select>
+          </div>
+        </div>
+        <p id="contrast-warn" class="hidden" style="color:var(--warn)">⚠️ Low contrast — many scanners will struggle with these colors. Dark code on light background is safest.</p>
+        <p style="font-size:13px">Error level M (15%) — balances density and damage tolerance. Light background is required for reliable scanning.</p>
+      </div>
+
+      <div class="preview-wrap">
+        <canvas id="preview" width="1024" height="1024" aria-label="QR preview"></canvas>
+        <div class="btns">
+          <button class="act" id="dl-png">Download PNG</button>
+          <button class="ghost" id="dl-svg">SVG</button>
+          <button class="ghost" id="copy-png">Copy image</button>
+        </div>
+        <p style="font-size:13px;text-align:center">Generated 100% on your device.<br>Nothing is uploaded. Nothing can expire.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="check-h">
+    <h2 id="check-h" style="margin-top:0">Check an existing QR code</h2>
+    <p>Drop a QR image here to see what it contains — and whether it can be switched off.</p>
+    <div class="drop" id="drop" tabindex="0">Drop an image here, or <label for="file" style="display:inline;color:var(--accent);cursor:pointer;text-decoration:underline">choose a file</label><input type="file" id="file" accept="image/*" class="hidden"></div>
+    <div class="verdict" id="verdict" role="status"></div>
+  </section>
+
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why yours can never expire</h2>
+    <div class="vs">
+      <div class="col" style="border:1px solid var(--line);border-radius:12px;padding:14px">
+        <h3 class="good">Static — this tool</h3>
+        <p>Your link is encoded <strong>directly in the pattern</strong>. No server is contacted when someone scans it. Nobody — including us — can switch it off, suspend it, or hold it hostage. Works in airplane mode.</p>
+      </div>
+      <div class="col" style="border:1px solid var(--line);border-radius:12px;padding:14px">
+        <h3 class="bad">Dynamic — most “free” generators</h3>
+        <p>The code holds a <strong>short link on the generator's domain</strong>. Every scan phones home to their server — so when a trial ends, they can (and reports show they do) switch your printed codes off until you pay.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="recent-section" class="hidden" aria-labelledby="recent-h">
+    <h2 id="recent-h">Your recent codes <span style="color:var(--muted);font-size:13px">(only on this device)</span></h2>
+    <ul class="recent" id="recent"></ul>
+    <button class="ghost" id="clear-recent" style="margin-top:10px">Clear history</button>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Privacy first:</strong> no accounts, no tracking, no uploads. Everything runs in your browser tab; close it and it's gone (recent codes stay in this browser's local storage until you clear them).</p>
+  <p>Tip: test-scan your printed code from a friend's phone before mass printing.</p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="vendor/qrcode-generator.js"></script>
+<script src="vendor/jsQR.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var type = "link";
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+  }
+  function payload(){
+    if (type === "text") return $("text").value;
+    if (type === "wifi") {
+      var enc = $("wtype").value;
+      var esc = function(s){ return s.replace(/([\\;,:"'])/g, "\\$1"); };
+      if (enc === "nopass") return "WIFI:T:nopass;S:" + esc($("ssid").value) + ";;";
+      return "WIFI:T:" + enc + ";S:" + esc($("ssid").value) + ";P:" + esc($("wpass").value) + ";;";
+    }
+    var u = $("url").value.trim();
+    if (u && !/^[a-z][a-z0-9+.-]*:/i.test(u)) u = "https://" + u;
+    return u;
+  }
+  function modulesFor(text){
+    var qr = qrcode(0, "M");
+    qr.addData(text); qr.make();
+    return qr;
+  }
+  function draw(canvas, sizePx){
+    var text = payload();
+    var ctx = canvas.getContext("2d");
+    if (!text) {
+      canvas.width = canvas.height = sizePx;
+      ctx.fillStyle = $("bg").value; ctx.fillRect(0,0,sizePx,sizePx);
+      ctx.fillStyle = "#888"; ctx.font = "600 " + Math.round(sizePx*0.045) + "px system-ui";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("Enter content to create your QR", sizePx/2, sizePx/2);
+      return null;
+    }
+    var qr = modulesFor(text);
+    var n = qr.getModuleCount(), quiet = 4, total = n + quiet * 2;
+    var cell = Math.max(1, Math.floor(sizePx / total));
+    var px = cell * total;
+    canvas.width = canvas.height = px;
+    ctx.fillStyle = $("bg").value; ctx.fillRect(0, 0, px, px);
+    ctx.fillStyle = $("fg").value;
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, cell, cell);
+    }
+    return qr;
+  }
+  function luminance(hex){
+    var m = hex.replace("#",""); 
+    var r = parseInt(m.slice(0,2),16)/255, g = parseInt(m.slice(2,4),16)/255, b = parseInt(m.slice(4,6),16)/255;
+    var f = function(v){ return v <= 0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); };
+    return 0.2126*f(r) + 0.7152*f(g) + 0.0722*f(b);
+  }
+  function refresh(){
+    draw($("preview"), 1024);
+    var l1 = luminance($("fg").value), l2 = luminance($("bg").value);
+    var ratio = (Math.max(l1,l2)+0.05) / (Math.min(l1,l2)+0.05);
+    $("contrast-warn").classList.toggle("hidden", ratio >= 3);
+  }
+  function fname(){
+    var base = type === "wifi" ? "wifi" : (payload().replace(/^https?:\/\//,"").replace(/[^a-zA-Z0-9-_]+/g,"-").slice(0,40) || "qr");
+    return "qr-" + base + ".png";
+  }
+  function saveRecent(p){
+    try {
+      var list = JSON.parse(localStorage.getItem("qr-noexpire-recents") || "[]");
+      list = list.filter(function(x){ return x.p !== p; });
+      list.unshift({ p: p, t: Date.now() });
+      localStorage.setItem("qr-noexpire-recents", JSON.stringify(list.slice(0, 10)));
+      renderRecent();
+    } catch (e) { /* storage unavailable: downloads still work */ }
+  }
+  function renderRecent(){
+    var list = [];
+    try { list = JSON.parse(localStorage.getItem("qr-noexpire-recents") || "[]"); } catch (e) {}
+    var sec = $("recent-section"), ul = $("recent");
+    sec.classList.toggle("hidden", !list.length);
+    ul.innerHTML = "";
+    list.forEach(function(item){
+      var li = document.createElement("li");
+      var span = document.createElement("span"); span.className = "p"; span.title = item.p; span.textContent = item.p;
+      var btn = document.createElement("button"); btn.className = "ghost"; btn.textContent = "Load";
+      btn.addEventListener("click", function(){
+        if (type === "link") $("url").value = item.p;
+        else if (type === "text") $("text").value = item.p;
+        else $("url").value = item.p;
+        refresh(); window.scrollTo({top: 0, behavior: "smooth"});
+      });
+      li.appendChild(span); li.appendChild(btn); ul.appendChild(li);
+    });
+  }
+  function downloadPNG(){
+    var text = payload(); if (!text) { toast("Enter some content first"); return; }
+    var c = document.createElement("canvas");
+    draw(c, parseInt($("size").value, 10));
+    c.toBlob(function(blob){
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = fname();
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      saveRecent(text); toast("PNG downloaded — this code can never expire");
+    }, "image/png");
+  }
+  function downloadSVG(){
+    var text = payload(); if (!text) { toast("Enter some content first"); return; }
+    var qr = modulesFor(text);
+    var n = qr.getModuleCount(), quiet = 4, total = n + quiet * 2;
+    var d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (qr.isDark(r, c)) d += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
+    }
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + total + " " + total + "' width='" + $("size").value + "' height='" + $("size").value + "'>"
+      + "<rect width='100%' height='100%' fill='" + $("bg").value + "'/><path d='" + d + "' fill='" + $("fg").value + "'/></svg>";
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([svg], {type: "image/svg+xml"}));
+    a.download = fname().replace(/\.png$/, ".svg");
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    saveRecent(text); toast("SVG downloaded — scalable for print");
+  }
+  function copyPNG(){
+    var text = payload(); if (!text) { toast("Enter some content first"); return; }
+    var c = document.createElement("canvas");
+    draw(c, 1024);
+    c.toBlob(async function(blob){
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        saveRecent(text); toast("Copied — paste it anywhere");
+      } catch (e) { toast("Copy not supported here — use Download PNG"); }
+    }, "image/png");
+  }
+  // Tabs
+  document.querySelectorAll(".tab").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      type = btn.dataset.type;
+      document.querySelectorAll(".tab").forEach(function(b){ b.setAttribute("aria-selected", b === btn ? "true" : "false"); });
+      ["link","text","wifi"].forEach(function(t){ $("pane-" + t).classList.toggle("hidden", t !== type); });
+      refresh();
+    });
+  });
+  ["url","text","ssid","wpass","wtype","fg","bg"].forEach(function(id){
+    $(id).addEventListener("input", refresh);
+    $(id).addEventListener("change", refresh);
+  });
+  $("size").addEventListener("change", refresh);
+  $("dl-png").addEventListener("click", downloadPNG);
+  $("dl-svg").addEventListener("click", downloadSVG);
+  $("copy-png").addEventListener("click", copyPNG);
+  $("clear-recent").addEventListener("click", function(){
+    try { localStorage.removeItem("qr-noexpire-recents"); } catch (e) {}
+    renderRecent(); toast("History cleared (it only ever lived on this device)");
+  });
+
+  // Checker
+  var DYNAMIC_HOSTS = ["bit.ly","tinyurl.com","qr.fm","myqrcode.mobi","qrto.org","rebrand.ly","shorturl.at","s.id","ow.ly","rb.gy","t.ly"];
+  function verdictFor(text){
+    var v = $("verdict");
+    var host = "";
+    try { host = new URL(text).hostname.replace(/^www\./, "").toLowerCase(); } catch (e) {}
+    var isDyn = DYNAMIC_HOSTS.indexOf(host) >= 0;
+    v.className = "verdict " + (isDyn ? "warn" : "ok");
+    if (isDyn) {
+      v.innerHTML = "<strong>Dynamic code — it can be switched off.</strong><br>It points to <code></code>, a short-link service. The printed pattern only holds that redirect, so the owner of the service can disable it when a trial ends. Recreate it as a static code above — it will work forever.";
+      v.querySelector("code").textContent = text;
+    } else {
+      v.innerHTML = "<strong>Static code — it cannot expire.</strong><br>Contents: <code></code><br>The data is inside the pattern itself. The only way it stops working is if the destination it points to goes away.";
+      v.querySelector("code").textContent = text;
+    }
+  }
+  function decodeFile(file){
+    if (!file || !/^image\//.test(file.type)) { toast("Please choose an image file"); return; }
+    var img = new Image();
+    img.onload = function(){
+      var max = 1200, scale = Math.min(1, max / Math.max(img.width, img.height));
+      var w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, w, h);
+      var data = ctx.getImageData(0, 0, w, h);
+      var out = jsQR(data.data, w, h);
+      URL.revokeObjectURL(img.src);
+      if (out && out.data) verdictFor(out.data);
+      else { var v = $("verdict"); v.className = "verdict warn"; v.textContent = "No QR code found in that image. Try a clearer, straight-on photo."; }
+    };
+    img.onerror = function(){ toast("Could not read that image"); };
+    img.src = URL.createObjectURL(file);
+  }
+  var drop = $("drop"), fileInput = $("file");
+  fileInput.addEventListener("change", function(){ decodeFile(fileInput.files[0]); });
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function(e){ decodeFile(e.dataTransfer.files[0]); });
+
+  refresh(); renderRecent();
+})();
+</script>
+</body>
+</html>
