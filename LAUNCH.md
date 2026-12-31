@@ -17,12 +17,11 @@ gh pr create --repo make-github-pseudonymous-again/awesome-qr-code \
 ## 2. Show HN draft (post after deploy)
 Title: `Show HN: No-Expire QR – static QR codes that can never expire`
 Body (short):
-> I kept seeing printed QR codes die when free trials ended (15 of 22 dynamic-code generators monitored switch codes off — QRCalendar, Oct 2026), so I built the opposite: a generator where your link is encoded directly in the pattern. No server in the middle means nobody can switch it off, and it works scanned in airplane mode. Includes a checker: drop any QR image in your browser and see whether yours is static or a rented redirect. 100% client-side, no accounts, no uploads. Feedback welcome — especially print/scanner edge cases from small businesses.
+> I kept seeing printed QR codes die when free trials ended (15 of 22 dynamic-code generators monitored switch codes off or cut them back — QRCalendar, Oct 2026), so I built the opposite: a generator where your link is encoded directly in the pattern. No server in the middle means nobody can switch it off, and it works scanned in airplane mode. Includes a checker: drop any QR image in your browser and see whether yours is static or a rented redirect. 100% client-side, no accounts, no uploads. Feedback welcome — especially print/scanner edge cases from small businesses.
 
 ## 3. Product Hunt (one-day spike, after HN learns)
 Tagline: `QR codes that can never expire. No signup. Nothing uploaded.`
-Assets: hero screenshot (repo `/tmp/qr-shot.png` equivalent — regenerate after
-deploy), 60s demo GIF script: type link → QR appears → download PNG → scan in
+Assets: hero screenshot (regenerate after deploy from the live page), 60s demo GIF script: type link → QR appears → download PNG → scan in
 airplane mode → works; then checker on a dynamic code → warning.
 
 ## 4. Community help-first (no automation, follow each community's rules)
