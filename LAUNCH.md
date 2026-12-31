@@ -56,3 +56,15 @@ Day 0: deploy + flip public. Day 1: awesome-list PR + Show HN. Day 2–3:
 Quora/Reddit help answers (5 threads). Week 1: Product Hunt + checker shares.
 Measure: static-host page loads (privacy-consistent; generation counts are
 client-side and intentionally unmeasured).
+
+## 8. Submission drafts (ready to paste — accounts are yours)
+### BetaList
+- Name: No-Expire QR
+- Tagline: QR codes that can never expire — static generator + expiry checker, 100% in your browser
+- Description: Most free QR generators quietly make dynamic codes: your printed code holds their short link, and stops working when the trial ends. No-Expire QR makes only static codes — your link/text/Wi-Fi is encoded directly in the pattern, so nobody can switch it off. Includes a checker: drop any QR image in your browser to see whether yours is static or rented. No signup, no upload, no tracking.
+- Website: https://rajat397.github.io/qr-noexpire/
+- Category: Productivity / Developer Tools
+
+### Indie Hackers launch post
+Title: I built a QR generator whose codes can't be switched off
+Body: Dynamic QR codes are rented links — when the generator's trial ends, your printed menus/flyers/labels die (15 of 22 dynamic-code makers studied switch codes off or cut them back). I built No-Expire QR: static codes only (data inside the pattern), generated 100% in the browser, plus a checker that decodes any QR image locally and tells you whether yours is static or rented. No signup, no uploads, no tracking. Live at rajat397.github.io/qr-noexpire. Genuinely curious: for those of you who printed QR codes for a business — did you check whether yours was dynamic before printing?
