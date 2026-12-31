@@ -40,7 +40,18 @@ then agent drives read-first ladder (safe-access.md): scout → approve per item
 → post. Launch draft ready: `~/x-growth/data/drafts/noexpire-qr-2026-12-31-launch-draft-1.md`
 (fact-checked: Xerox Dec 2026 incident + QRCalendar study).
 
-## 6. First-10-users sequence (concrete)
+## 6. Platform matrix (status 2026-12-29)
+| Platform | Asset | Status |
+|---|---|---|
+| GitHub Pages (live site) | og:image 1200×630, OG/Twitter meta, canonical, favicon | LIVE verified (curl 200 + og tags on live HTML) |
+| awesome-qr-code PR #72 | Generators entry from fork branch | OPEN, awaiting maintainer |
+| X @Cognarch | Launch thread + scheduled explainer queue (cron */15, approval-gated) | Launch LIVE; queue posts via scheduler |
+| Show HN | Title/body draft in §2 | Ready — needs your HN account to post (Founder-first-comment rule) |
+| Product Hunt | Tagline/assets checklist in §3 | Ready — needs your PH maker account; launch-day timing per checklist |
+| AlternativeTo | Draft text: "No-Expire QR — alternative to QR Code Generator (Bitly): static codes that never expire, no signup/upload" | Ready — needs your AlternativeTo account to submit |
+| tier0-blood repo | Public flip done | LIVE (github.com/rajat397/tier0-blood) |
+
+## 7. First-10-users sequence (concrete)
 Day 0: deploy + flip public. Day 1: awesome-list PR + Show HN. Day 2–3:
 Quora/Reddit help answers (5 threads). Week 1: Product Hunt + checker shares.
 Measure: static-host page loads (privacy-consistent; generation counts are
