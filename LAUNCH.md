@@ -45,7 +45,7 @@ then agent drives read-first ladder (safe-access.md): scout → approve per item
 |---|---|---|
 | GitHub Pages (live site) | og:image 1200×630, OG/Twitter meta, canonical, favicon | LIVE verified (curl 200 + og tags on live HTML) |
 | awesome-qr-code PR #72 | Generators entry from fork branch | OPEN, awaiting maintainer |
-| X @Cognarch | Launch thread + scheduled explainer queue (cron */15, approval-gated) | Launch LIVE; queue posts via scheduler |
+| X @Cognarch | Scheduled explainer queue (cron */15, approval-gated); QR launch draft separate (~/x-growth/data/drafts/noexpire-qr-2026-12-31-launch-draft-1.md, DRAFT ONLY) | 002 teardown LIVE (status/2138733228718801374); QR launch draft NOT posted; queue firing via cron ticks |
 | Show HN | Title/body draft in §2 | Ready — needs your HN account to post (Founder-first-comment rule) |
 | Product Hunt | Tagline/assets checklist in §3 | Ready — needs your PH maker account; launch-day timing per checklist |
 | AlternativeTo | Draft text: "No-Expire QR — alternative to QR Code Generator (Bitly): static codes that never expire, no signup/upload" | Ready — needs your AlternativeTo account to submit |
