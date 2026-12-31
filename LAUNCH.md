@@ -44,7 +44,7 @@ then agent drives read-first ladder (safe-access.md): scout → approve per item
 | Platform | Asset | Status |
 |---|---|---|
 | GitHub Pages (live site) | og:image 1200×630, OG/Twitter meta, canonical, favicon | LIVE verified (curl 200 + og tags on live HTML) |
-| js.org subdomain | qr-noexpire.js.org → rajat397.github.io/qr-noexpire (PR js-org/js.org#13329, fork branch add-qr-noexpire) | PR OPEN — on merge: add CNAME file to this repo + set Pages custom domain (deliberately not before, to keep github.io URL live) |
+| js.org subdomain | qr-noexpire.js.org → rajat397.github.io/qr-noexpire (PR js-org/js.org#13329, fork branch add-qr-noexpire) | PR OPEN + bot validation PASSED (2026-12-31) — on merge: add CNAME file + set Pages custom domain (deliberately not before, to keep github.io URL live) |
 | dusk.bot / make.design patterns (stolen, studied 2026-12-29) | dusk: "each has its own computer and memory" positioning, BYOK models, live clickable demo; make.design: describe→result, showcase gallery proof | Applied: QR site already demo-first (tool is the demo); gallery = user-code showcase once users exist; positioning line mirrors in HN draft |
 | awesome-qr-code PR #72 | Generators entry from fork branch | OPEN, awaiting maintainer |
 | X @Cognarch | Scheduled explainer queue (cron */15, approval-gated); QR launch draft separate (~/x-growth/data/drafts/noexpire-qr-2026-12-31-launch-draft-1.md, DRAFT ONLY) | 002 teardown LIVE (status/2138733228718801374); QR launch draft NOT posted; queue firing via cron ticks |
